@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BINGO!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1a1a2e;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 3rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ff0000, #ff8800, #ffdd00, #00cc44, #0088ff, #8833ff, #ff00cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  button {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+  button:active { transform: translateY(0); }
+  #callBtn {
+    background: linear-gradient(90deg, #ff0000, #ff8800, #ffdd00, #00cc44, #0088ff, #8833ff);
+    color: #fff;
+    font-size: 1.4rem;
+    padding: 16px 48px;
+  }
+  #resetBtn { background: #16213e; color: #eee; border: 2px solid #8833ff; }
+  #printBtn { background: linear-gradient(90deg, #0088ff, #8833ff); color: #eee; }
+
+  .current-call {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+  }
+  .current-call .label { font-size: 1rem; opacity: 0.6; margin-bottom: 6px; }
+  .current-call .number {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    width: 240px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff0000, #ff8800, #ffdd00, #00cc44, #0088ff, #8833ff, #ff00cc);
+    box-shadow: 0 0 40px rgba(136, 51, 255, 0.4);
+    animation: none;
+  }
+  .current-call .number.pop {
+    animation: popIn 0.4s ease-out;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .history {
+    font-size: 0.95rem;
+    opacity: 0.5;
+    margin-bottom: 20px;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    width: 100%;
+    max-width: 700px;
+    background: #16213e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .board .header {
+    background: linear-gradient(180deg, #0088ff, #8833ff);
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px;
+  }
+  .board .header:nth-child(1) { background: linear-gradient(180deg, #ff0000, #cc0000); }
+  .board .header:nth-child(2) { background: linear-gradient(180deg, #ff8800, #cc6600); }
+  .board .header:nth-child(3) { background: linear-gradient(180deg, #ffdd00, #ccaa00); color: #222; }
+  .board .header:nth-child(4) { background: linear-gradient(180deg, #00cc44, #009933); }
+  .board .header:nth-child(5) { background: linear-gradient(180deg, #0088ff, #0066cc); }
+  .board .cell {
+    background: #1a1a2e;
+    text-align: center;
+    padding: 6px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.3s;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .board .cell.called {
+    background: #8833ff;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+
+  .stats {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    .current-call .number { font-size: 3rem; width: 160px; height: 160px; }
+    .board .header { font-size: 1.4rem; padding: 8px; }
+    .board .cell { font-size: 0.85rem; padding: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>B I N G O</h1>
+
+<div class="controls">
+  <button id="callBtn" onclick="callNumber()">Call Number</button>
+  <button id="printBtn" onclick="window.open('cards.html','_blank')">Print Cards</button>
+  <button id="resetBtn" onclick="resetGame()">New Game</button>
+</div>
+
+<div class="current-call">
+  <span class="label">Current Call</span>
+  <div class="number" id="currentNumber">—</div>
+</div>
+
+<div class="history" id="history"></div>
+
+<div class="board" id="board"></div>
+
+<div class="stats" id="stats">0 of 75 numbers called</div>
+
+<script>
+const LETTERS = ['B','I','N','G','O'];
+const RANGES = [[1,15],[16,30],[31,45],[46,60],[61,75]];
+
+let pool = [];
+let called = new Set();
+let callOrder = [];
+
+function initPool() {
+  pool = [];
+  for (let i = 1; i <= 75; i++) pool.push(i);
+  // Shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+}
+
+function getLetter(n) {
+  for (let i = 0; i < RANGES.length; i++) {
+    if (n >= RANGES[i][0] && n <= RANGES[i][1]) return LETTERS[i];
+  }
+  return '';
+}
+
+function buildBoard() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  // Headers
+  LETTERS.forEach(l => {
+    const h = document.createElement('div');
+    h.className = 'header';
+    h.textContent = l;
+    board.appendChild(h);
+  });
+  // Numbers in columns
+  for (let row = 0; row < 15; row++) {
+    for (let col = 0; col < 5; col++) {
+      const num = RANGES[col][0] + row;
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.id = 'cell-' + num;
+      cell.textContent = num;
+      board.appendChild(cell);
+    }
+  }
+}
+
+function callNumber() {
+  if (pool.length === 0) {
+    document.getElementById('currentNumber').textContent = '✓';
+    return;
+  }
+  const num = pool.pop();
+  called.add(num);
+  callOrder.push(num);
+
+  // Update current display
+  const display = document.getElementById('currentNumber');
+  display.textContent = getLetter(num) + '-' + num;
+  display.classList.remove('pop');
+  void display.offsetWidth; // trigger reflow
+  display.classList.add('pop');
+
+  // Update board
+  const cell = document.getElementById('cell-' + num);
+  if (cell) cell.classList.add('called');
+
+  // Update history (last 5)
+  const recent = callOrder.slice(-6, -1).reverse().map(n => getLetter(n) + '-' + n);
+  document.getElementById('history').textContent = recent.length ? 'Previous: ' + recent.join('  ·  ') : '';
+
+  // Update stats
+  document.getElementById('stats').textContent = called.size + ' of 75 numbers called';
+}
+
+function resetGame() {
+  if (called.size > 0 && !confirm('Start a new game? This will reset all called numbers.')) return;
+  called.clear();
+  callOrder = [];
+  initPool();
+  buildBoard();
+  document.getElementById('currentNumber').textContent = '—';
+  document.getElementById('history').textContent = '';
+  document.getElementById('stats').textContent = '0 of 75 numbers called';
+}
+
+// Initialize
+initPool();
+buildBoard();
+</script>
+
+</body>
+</html>
