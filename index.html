@@ -37,9 +37,9 @@
     font-size: 3.2rem;
     letter-spacing: 0.3em;
     margin-bottom: 20px;
-    background: linear-gradient(90deg, #e8a0a0, #e8c4a0, #ddd8a0, #a0d4b8, #a0c4e0, #b8a0d8, #dba0c8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #6b5b7b;
+    -webkit-text-fill-color: #6b5b7b;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.08);
   }
 
   .current-call {
@@ -50,10 +50,11 @@
   }
   .current-call .label {
     font-size: 0.9rem;
-    color: #a89bbe;
+    color: #7b6b8e;
     margin-bottom: 8px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
+    font-weight: 600;
   }
   .current-call .number {
     font-size: 4rem;
@@ -66,9 +67,10 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e8a0a0, #e8c4a0, #ddd8a0, #a0d4b8, #a0c4e0, #b8a0d8);
-    color: #fff;
-    box-shadow: 0 8px 30px rgba(184, 160, 216, 0.3);
+    background: linear-gradient(135deg, #f2d4d4, #f2e0d4, #eee8c8, #c8e8d8, #c8dce8, #dcc8e8);
+    color: #4a3d5c;
+    border: 3px solid #b8a8cc;
+    box-shadow: 0 8px 30px rgba(184, 160, 216, 0.25);
     animation: none;
   }
   .current-call .number.pop {
@@ -82,10 +84,11 @@
 
   .history {
     font-size: 0.85rem;
-    color: #a89bbe;
+    color: #7b6b8e;
     margin: 12px 0 24px;
     text-align: center;
     max-width: 320px;
+    font-weight: 500;
   }
 
   .controls {
@@ -108,26 +111,29 @@
   button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
   button:active { transform: translateY(0); }
   #callBtn {
-    background: linear-gradient(90deg, #d4a8c8, #a8b8d4);
-    color: #fff;
+    background: linear-gradient(90deg, #dcc0d4, #c0c8dc);
+    color: #4a3d5c;
     font-size: 1.3rem;
     padding: 16px 24px;
+    border: 2px solid #b8a8cc;
+    font-weight: 700;
   }
   #resetBtn {
     background: #fff;
-    color: #8e7ca8;
-    border: 2px solid #d8cce4;
+    color: #6b5b7b;
+    border: 2px solid #b8a8cc;
   }
   #printBtn {
     background: #fff;
-    color: #8e7ca8;
-    border: 2px solid #d8cce4;
+    color: #6b5b7b;
+    border: 2px solid #b8a8cc;
   }
 
   .stats {
     margin-top: 16px;
     font-size: 0.85rem;
-    color: #b0a4c0;
+    color: #7b6b8e;
+    font-weight: 500;
   }
 
   /* --- Right panel: board --- */
@@ -143,44 +149,46 @@
   .board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
+    gap: 0;
     width: 100%;
     max-width: 680px;
-    background: #e0d8e8;
     border-radius: 14px;
     overflow: hidden;
+    border: 3px solid #b8a8cc;
     box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   }
   .board .header {
-    color: #fff;
+    color: #3a2f4a;
     font-size: 1.6rem;
-    font-weight: 700;
+    font-weight: 800;
     text-align: center;
     padding: 10px;
+    border-bottom: 2px solid #b8a8cc;
   }
-  .board .header:nth-child(1) { background: #e8a0a0; }
-  .board .header:nth-child(2) { background: #e8c4a0; }
-  .board .header:nth-child(3) { background: #d4d098; color: #5a5540; }
-  .board .header:nth-child(4) { background: #a0d4b8; }
-  .board .header:nth-child(5) { background: #a0c4e0; }
+  .board .header:nth-child(1) { background: #f2d4d4; }
+  .board .header:nth-child(2) { background: #f2e0d4; }
+  .board .header:nth-child(3) { background: #eee8c8; }
+  .board .header:nth-child(4) { background: #c8e8d8; }
+  .board .header:nth-child(5) { background: #c8dce8; }
   .board .cell {
     background: #faf8fc;
     text-align: center;
     padding: 4px;
     font-size: 1rem;
-    font-weight: 500;
-    color: #c0b8cc;
+    font-weight: 600;
+    color: #8a7e98;
     transition: all 0.3s;
     min-height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid #ddd4e6;
   }
   .board .cell.called {
-    background: #c8b4dc;
-    color: #fff;
-    font-weight: 700;
-    border-radius: 4px;
+    background: #d8cce8;
+    color: #3a2f4a;
+    font-weight: 800;
+    border-color: #b8a8cc;
   }
 
   @media (max-width: 800px) {
