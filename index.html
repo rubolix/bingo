@@ -8,76 +8,67 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #1a1a2e;
-    color: #eee;
+    background: #f5f0f8;
+    color: #4a4458;
+    min-height: 100vh;
+    display: flex;
+    padding: 0;
+  }
+
+  /* --- Left panel: caller area --- */
+  .left-panel {
+    width: 38%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    padding: 30px 24px;
+    background: linear-gradient(160deg, #e8dff0, #f0e6f4, #e6ecf8);
   }
   .event-banner {
-    font-size: 1.1rem;
-    font-weight: 500;
+    font-size: 1rem;
+    font-weight: 600;
     letter-spacing: 0.15em;
-    opacity: 0.7;
-    margin-bottom: 6px;
+    color: #8e7ca8;
+    margin-bottom: 4px;
   }
   h1 {
-    font-size: 3rem;
+    font-size: 3.2rem;
     letter-spacing: 0.3em;
-    margin-bottom: 10px;
-    background: linear-gradient(90deg, #d4726a, #d4a06a, #c9b968, #6ab89a, #6a9fd4, #9b7db8, #c47da8);
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #e8a0a0, #e8c4a0, #ddd8a0, #a0d4b8, #a0c4e0, #b8a0d8, #dba0c8);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .controls {
-    display: flex;
-    gap: 12px;
-    margin: 16px 0;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  button {
-    padding: 12px 28px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.1s, box-shadow 0.2s;
-  }
-  button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-  button:active { transform: translateY(0); }
-  #callBtn {
-    background: linear-gradient(90deg, #d4726a, #d4a06a, #c9b968, #6ab89a, #6a9fd4, #9b7db8);
-    color: #fff;
-    font-size: 1.4rem;
-    padding: 16px 48px;
-  }
-  #resetBtn { background: #16213e; color: #eee; border: 2px solid #9b7db8; }
-  #printBtn { background: linear-gradient(90deg, #6a9fd4, #9b7db8); color: #eee; }
 
   .current-call {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 20px 0;
+    margin: 16px 0 20px;
   }
-  .current-call .label { font-size: 1rem; opacity: 0.6; margin-bottom: 6px; }
+  .current-call .label {
+    font-size: 0.9rem;
+    color: #a89bbe;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
   .current-call .number {
-    font-size: 4.5rem;
+    font-size: 4rem;
     font-weight: 800;
     line-height: 1;
     white-space: nowrap;
-    width: 240px;
-    height: 240px;
+    width: 200px;
+    height: 200px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, #d4726a, #d4a06a, #c9b968, #6ab89a, #6a9fd4, #9b7db8, #c47da8);
-    box-shadow: 0 0 40px rgba(155, 125, 184, 0.3);
+    background: linear-gradient(135deg, #e8a0a0, #e8c4a0, #ddd8a0, #a0d4b8, #a0c4e0, #b8a0d8);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(184, 160, 216, 0.3);
     animation: none;
   }
   .current-call .number.pop {
@@ -90,11 +81,63 @@
   }
 
   .history {
-    font-size: 0.95rem;
-    opacity: 0.5;
-    margin-bottom: 20px;
-    max-width: 600px;
+    font-size: 0.85rem;
+    color: #a89bbe;
+    margin: 12px 0 24px;
     text-align: center;
+    max-width: 320px;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 260px;
+  }
+  button {
+    padding: 12px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    width: 100%;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  button:active { transform: translateY(0); }
+  #callBtn {
+    background: linear-gradient(90deg, #d4a8c8, #a8b8d4);
+    color: #fff;
+    font-size: 1.3rem;
+    padding: 16px 24px;
+  }
+  #resetBtn {
+    background: #fff;
+    color: #8e7ca8;
+    border: 2px solid #d8cce4;
+  }
+  #printBtn {
+    background: #fff;
+    color: #8e7ca8;
+    border: 2px solid #d8cce4;
+  }
+
+  .stats {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: #b0a4c0;
+  }
+
+  /* --- Right panel: board --- */
+  .right-panel {
+    width: 62%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
   }
 
   .board {
@@ -102,79 +145,79 @@
     grid-template-columns: repeat(5, 1fr);
     gap: 2px;
     width: 100%;
-    max-width: 700px;
-    background: #16213e;
-    border-radius: 12px;
+    max-width: 680px;
+    background: #e0d8e8;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   }
   .board .header {
     color: #fff;
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 700;
     text-align: center;
-    padding: 12px;
+    padding: 10px;
   }
-  .board .header:nth-child(1) { background: #d4726a; }
-  .board .header:nth-child(2) { background: #d4a06a; }
-  .board .header:nth-child(3) { background: #c9b968; color: #222; }
-  .board .header:nth-child(4) { background: #6ab89a; }
-  .board .header:nth-child(5) { background: #6a9fd4; }
+  .board .header:nth-child(1) { background: #e8a0a0; }
+  .board .header:nth-child(2) { background: #e8c4a0; }
+  .board .header:nth-child(3) { background: #d4d098; color: #5a5540; }
+  .board .header:nth-child(4) { background: #a0d4b8; }
+  .board .header:nth-child(5) { background: #a0c4e0; }
   .board .cell {
-    background: #1a1a2e;
+    background: #faf8fc;
     text-align: center;
-    padding: 6px;
-    font-size: 1.1rem;
+    padding: 4px;
+    font-size: 1rem;
     font-weight: 500;
-    color: #555;
+    color: #c0b8cc;
     transition: all 0.3s;
-    min-height: 38px;
+    min-height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .board .cell.called {
-    background: #9b7db8;
+    background: #c8b4dc;
     color: #fff;
     font-weight: 700;
     border-radius: 4px;
   }
 
-  .stats {
-    margin-top: 16px;
-    font-size: 0.9rem;
-    opacity: 0.5;
-  }
-
-  @media (max-width: 600px) {
-    h1 { font-size: 2rem; }
+  @media (max-width: 800px) {
+    body { flex-direction: column; }
+    .left-panel { width: 100%; min-height: auto; padding: 20px; }
+    .right-panel { width: 100%; min-height: auto; padding: 16px; }
     .current-call .number { font-size: 3rem; width: 160px; height: 160px; }
-    .board .header { font-size: 1.4rem; padding: 8px; }
-    .board .cell { font-size: 0.85rem; padding: 4px; }
+    .controls { flex-direction: row; flex-wrap: wrap; max-width: 100%; }
+    button { width: auto; }
   }
 </style>
 </head>
 <body>
 
-<div class="event-banner">WOO &amp; E+D · February 2026 Social</div>
-<h1>B I N G O</h1>
+<div class="left-panel">
+  <div class="event-banner">WOO &amp; E+D · February 2026 Social</div>
+  <h1>B I N G O</h1>
 
-<div class="controls">
-  <button id="callBtn" onclick="callNumber()">Call Number</button>
-  <button id="printBtn" onclick="window.open('cards.html','_blank')">Print Cards</button>
-  <button id="resetBtn" onclick="resetGame()">New Game</button>
+  <div class="current-call">
+    <span class="label">Current Call</span>
+    <div class="number" id="currentNumber">—</div>
+  </div>
+
+  <div class="history" id="history"></div>
+
+  <div class="controls">
+    <button id="callBtn" onclick="callNumber()">Call Number</button>
+    <button id="printBtn" onclick="window.open('cards.html','_blank')">Print Cards</button>
+    <button id="resetBtn" onclick="resetGame()">New Game</button>
+  </div>
+
+  <div class="stats" id="stats">0 of 75 numbers called</div>
 </div>
 
-<div class="current-call">
-  <span class="label">Current Call</span>
-  <div class="number" id="currentNumber">—</div>
+<div class="right-panel">
+  <div class="board" id="board"></div>
 </div>
-
-<div class="history" id="history"></div>
-
-<div class="board" id="board"></div>
-
-<div class="stats" id="stats">0 of 75 numbers called</div>
 
 <script>
 const LETTERS = ['B','I','N','G','O'];
