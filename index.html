@@ -16,11 +16,18 @@
     align-items: center;
     padding: 20px;
   }
+  .event-banner {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
   h1 {
     font-size: 3rem;
     letter-spacing: 0.3em;
     margin-bottom: 10px;
-    background: linear-gradient(90deg, #ff0000, #ff8800, #ffdd00, #00cc44, #0088ff, #8833ff, #ff00cc);
+    background: linear-gradient(90deg, #d4726a, #d4a06a, #c9b968, #6ab89a, #6a9fd4, #9b7db8, #c47da8);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -43,13 +50,13 @@
   button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
   button:active { transform: translateY(0); }
   #callBtn {
-    background: linear-gradient(90deg, #ff0000, #ff8800, #ffdd00, #00cc44, #0088ff, #8833ff);
+    background: linear-gradient(90deg, #d4726a, #d4a06a, #c9b968, #6ab89a, #6a9fd4, #9b7db8);
     color: #fff;
     font-size: 1.4rem;
     padding: 16px 48px;
   }
-  #resetBtn { background: #16213e; color: #eee; border: 2px solid #8833ff; }
-  #printBtn { background: linear-gradient(90deg, #0088ff, #8833ff); color: #eee; }
+  #resetBtn { background: #16213e; color: #eee; border: 2px solid #9b7db8; }
+  #printBtn { background: linear-gradient(90deg, #6a9fd4, #9b7db8); color: #eee; }
 
   .current-call {
     display: flex;
@@ -69,8 +76,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ff0000, #ff8800, #ffdd00, #00cc44, #0088ff, #8833ff, #ff00cc);
-    box-shadow: 0 0 40px rgba(136, 51, 255, 0.4);
+    background: linear-gradient(135deg, #d4726a, #d4a06a, #c9b968, #6ab89a, #6a9fd4, #9b7db8, #c47da8);
+    box-shadow: 0 0 40px rgba(155, 125, 184, 0.3);
     animation: none;
   }
   .current-call .number.pop {
@@ -102,18 +109,17 @@
     box-shadow: 0 8px 30px rgba(0,0,0,0.3);
   }
   .board .header {
-    background: linear-gradient(180deg, #0088ff, #8833ff);
     color: #fff;
     font-size: 2rem;
     font-weight: 700;
     text-align: center;
     padding: 12px;
   }
-  .board .header:nth-child(1) { background: linear-gradient(180deg, #ff0000, #cc0000); }
-  .board .header:nth-child(2) { background: linear-gradient(180deg, #ff8800, #cc6600); }
-  .board .header:nth-child(3) { background: linear-gradient(180deg, #ffdd00, #ccaa00); color: #222; }
-  .board .header:nth-child(4) { background: linear-gradient(180deg, #00cc44, #009933); }
-  .board .header:nth-child(5) { background: linear-gradient(180deg, #0088ff, #0066cc); }
+  .board .header:nth-child(1) { background: #d4726a; }
+  .board .header:nth-child(2) { background: #d4a06a; }
+  .board .header:nth-child(3) { background: #c9b968; color: #222; }
+  .board .header:nth-child(4) { background: #6ab89a; }
+  .board .header:nth-child(5) { background: #6a9fd4; }
   .board .cell {
     background: #1a1a2e;
     text-align: center;
@@ -128,7 +134,7 @@
     justify-content: center;
   }
   .board .cell.called {
-    background: #8833ff;
+    background: #9b7db8;
     color: #fff;
     font-weight: 700;
     border-radius: 4px;
@@ -150,6 +156,7 @@
 </head>
 <body>
 
+<div class="event-banner">WOO &amp; E+D · February 2026 Social</div>
 <h1>B I N G O</h1>
 
 <div class="controls">
